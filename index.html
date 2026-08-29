@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRAGYAN-D Rover Control</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <header>
+
+            <h1>🚀 PRAGYAN-D ROVER CONTROL</h1>
+
+            <div class="connection" id="connection">
+                🟢 Connected (192.168.4.1)
+            </div>
+
+        </header>
+
+
+        <!-- Main Control Area -->
+        <main>
+
+            <!-- Joystick -->
+            <section class="joystick-section">
+
+                <div class="direction forward">
+                    FORWARD ▲
+                </div>
+
+                <div class="direction left">
+                    ◀ LEFT
+                </div>
+
+                <div class="joystick">
+
+                    <button
+                        class="joystick-button"
+                        id="joystickButton">
+                    </button>
+
+                </div>
+
+                <div class="direction right">
+                    RIGHT ▶
+                </div>
+
+                <div class="direction reverse">
+                    REVERSE ▼
+                </div>
+
+            </section>
+
+
+            <!-- Action Buttons -->
+            <section class="actions">
+
+                <button class="drill-button" id="drillButton">
+                    ⚙️ RUN DRILL
+                </button>
+
+                <button class="stop-button" id="stopButton">
+                    🛑 STOP ALL
+                </button>
+
+            </section>
+
+        </main>
+
+
+        <!-- Status Bar -->
+        <footer>
+
+            <div>
+                Steering Angle:
+                <strong id="angle">90° (Center)</strong>
+            </div>
+
+            <div>
+                Drill Status:
+                <strong id="drillStatus">IDLE</strong>
+            </div>
+
+            <div>
+                Mode:
+                <strong>Wi-Fi Direct</strong>
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
+    <script src="script.js"></script>
+</body>
+</html>

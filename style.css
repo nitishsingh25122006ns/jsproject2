@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #050505;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+}
+
+
+/* Main App */
+
+.app {
+
+    width: 92%;
+    max-width: 1000px;
+
+    padding: 28px;
+
+    background: #202031;
+
+    border: 7px solid #353548;
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 0 0 2px #55556a,
+        0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Header */
+
+header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px 22px;
+
+    background: #29283d;
+
+    border-radius: 15px;
+
+    margin-bottom: 35px;
+}
+
+h1 {
+
+    font-size: 25px;
+
+    color: #10bdf5;
+}
+
+
+/* Connection */
+
+.connection {
+
+    background: #00e879;
+
+    color: #06150d;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    font-size: 15px;
+}
+
+
+/* Main */
+
+main {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 70px;
+
+}
+
+
+/* Joystick Area */
+
+.joystick-section {
+
+    position: relative;
+
+    width: 500px;
+
+    height: 420px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+/* Circle */
+
+.joystick {
+
+    width: 245px;
+
+    height: 245px;
+
+    border: 5px solid #00c9ff;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow: 0 0 10px rgba(0, 201, 255, 0.15);
+}
+
+
+/* Center Button */
+
+.joystick-button {
+
+    width: 98px;
+
+    height: 98px;
+
+    border-radius: 50%;
+
+    border: 3px solid white;
+
+    background: linear-gradient(145deg,
+            #0fc4ff,
+            #0879e9);
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.joystick-button:hover {
+
+    transform: scale(1.08);
+}
+
+.joystick-button:active {
+
+    transform: scale(0.95);
+}
+
+
+/* Direction Labels */
+
+.direction {
+
+    position: absolute;
+
+    color: #8b8b98;
+
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+.forward {
+
+    top: 10px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.reverse {
+
+    bottom: 10px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.left {
+
+    left: 5px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.right {
+
+    right: 5px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+
+/* Action Buttons */
+
+.actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+    width: 180px;
+}
+
+.actions button {
+
+    border: none;
+
+    padding: 20px 10px;
+
+    border-radius: 18px;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.drill-button {
+
+    background: #f00000;
+}
+
+.drill-button:hover {
+
+    background: #ff2929;
+
+    transform: scale(1.04);
+}
+
+
+.stop-button {
+
+    background: #ffb000;
+
+    color: #151515 !important;
+}
+
+.stop-button:hover {
+
+    background: #ffc52b;
+
+    transform: scale(1.04);
+}
+
+
+/* Footer */
+
+footer {
+
+    margin-top: 30px;
+
+    padding: 17px 25px;
+
+    background: #151521;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #9c9ca8;
+
+    font-size: 16px;
+}
+
+footer strong {
+
+    color: white;
+}
+
+
+/* Mobile */
+
+@media (max-width: 750px) {
+
+    .app {
+
+        width: 96%;
+
+        padding: 15px;
+    }
+
+    header {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+    }
+
+    h1 {
+
+        font-size: 20px;
+    }
+
+    main {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .joystick-section {
+
+        width: 330px;
+
+        height: 330px;
+    }
+
+    .joystick {
+
+        width: 190px;
+
+        height: 190px;
+    }
+
+    .joystick-button {
+
+        width: 75px;
+
+        height: 75px;
+    }
+
+    .actions {
+
+        width: 100%;
+
+        flex-direction: row;
+    }
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        text-align: center;
+    }
+}
