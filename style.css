@@ -103,74 +103,41 @@ main {
 
 /* Joystick Area */
 
-.joystick-section {
-
-    position: relative;
-
-    width: 500px;
-
-    height: 420px;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-}
-
-
-/* Circle */
-
-.joystick {
-
+ .joystick {
     width: 245px;
-
     height: 245px;
 
     border: 5px solid #00c9ff;
-
     border-radius: 50%;
 
     display: flex;
-
     justify-content: center;
-
     align-items: center;
 
-    box-shadow: 0 0 10px rgba(0, 201, 255, 0.15);
+    touch-action: none;
 }
 
-
-/* Center Button */
-
 .joystick-button {
-
     width: 98px;
-
     height: 98px;
 
     border-radius: 50%;
-
     border: 3px solid white;
 
-    background: linear-gradient(145deg,
-            #0fc4ff,
-            #0879e9);
+    background: linear-gradient(
+        145deg,
+        #0fc4ff,
+        #0879e9
+    );
 
-    cursor: pointer;
+    cursor: grab;
 
-    transition: 0.15s;
+    touch-action: none;
+    user-select: none;
+
+    transition: transform 0.05s linear;
 }
-
-.joystick-button:hover {
-
-    transform: scale(1.08);
-}
-
-.joystick-button:active {
-
-    transform: scale(0.95);
-}
+ 
 
 
 /* Direction Labels */
