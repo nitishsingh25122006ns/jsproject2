@@ -2,19 +2,19 @@
 // PRAGYAN-D ROVER CONTROL
 // =====================================
 
+// ESP32 IP address
+const ESP32_IP = "192.168.4.1";
 
 // Rover state
-
 let roverState = "STOP";
-
 let drillRunning = false;
-
 let steeringAngle = 90;
 
+// =====================================
+// DOM ELEMENTS
+// =====================================
 
-// =====================================
-// DOM Elements
-// =====================================
+const joystick = document.querySelector(".joystick");
 
 const joystickButton =
     document.getElementById("joystickButton");
@@ -33,21 +33,30 @@ const drillStatus =
 
 
 // =====================================
-// Send Command
+// SEND COMMAND TO ESP32
 // =====================================
 
 function sendCommand(command) {
 
     console.log("PRAGYAN-D COMMAND:", command);
 
-    /*
-       Later this function will send
-       the command to ESP32.
+    fetch(
+        `http://${ESP32_IP}/command?cmd=${command}`
+    )
+    .then(response => response.text())
+    .then(data => {
 
-       Example:
+        console.log("ESP32:", data);
 
-       fetch("http://192.168.4.1/command?cmd=" + command);
-    */
+    })
+    .catch(error => {
+
+        console.log(
+            "ESP32 connection error:",
+            error
+        );
+
+    });
 }
 
 
@@ -89,8 +98,12 @@ function turnLeft() {
 
     steeringAngle = 45;
 
-    angleDisplay.textContent =
-        steeringAngle + "° (Left)";
+    if (angleDisplay) {
+
+        angleDisplay.textContent =
+            steeringAngle + "° (Left)";
+
+    }
 
     sendCommand("LEFT");
 
@@ -108,8 +121,12 @@ function turnRight() {
 
     steeringAngle = 135;
 
-    angleDisplay.textContent =
-        steeringAngle + "° (Right)";
+    if (angleDisplay) {
+
+        angleDisplay.textContent =
+            steeringAngle + "° (Right)";
+
+    }
 
     sendCommand("RIGHT");
 
@@ -127,8 +144,12 @@ function stopRover() {
 
     steeringAngle = 90;
 
-    angleDisplay.textContent =
-        "90° (Center)";
+    if (angleDisplay) {
+
+        angleDisplay.textContent =
+            "90° (Center)";
+
+    }
 
     sendCommand("STOP");
 
@@ -137,22 +158,65 @@ function stopRover() {
 
 
 // =====================================
-// Center Button
+// REAL DRAGGABLE JOYSTICK
 // =====================================
 
-joystickButton.addEventListener(
-    "mousedown",
-    function () {
+let isDragging = false;
 
-        moveForward();
+
+// Joystick pressed
+joystickButton.addEventListener(
+    "pointerdown",
+    function (event) {
+
+        isDragging = true;
+
+        joystickButton.setPointerCapture(
+            event.pointerId
+        );
+
+        handleJoystick(event);
 
     }
 );
 
 
+// Joystick moving
 joystickButton.addEventListener(
-    "mouseup",
+    "pointermove",
+    function (event) {
+
+        if (!isDragging) return;
+
+        handleJoystick(event);
+
+    }
+);
+
+
+// Joystick released
+joystickButton.addEventListener(
+    "pointerup",
     function () {
+
+        isDragging = false;
+
+        resetJoystick();
+
+        stopRover();
+
+    }
+);
+
+
+// Safety if pointer is cancelled
+joystickButton.addEventListener(
+    "pointercancel",
+    function () {
+
+        isDragging = false;
+
+        resetJoystick();
 
         stopRover();
 
@@ -161,7 +225,136 @@ joystickButton.addEventListener(
 
 
 // =====================================
-// Keyboard Control
+// JOYSTICK CALCULATION
+// =====================================
+
+function handleJoystick(event) {
+
+    const rect =
+        joystick.getBoundingClientRect();
+
+    const centerX =
+        rect.left + rect.width / 2;
+
+    const centerY =
+        rect.top + rect.height / 2;
+
+
+    // Mouse/touch position
+    const x =
+        event.clientX - centerX;
+
+    const y =
+        event.clientY - centerY;
+
+
+    // Distance from center
+    const distance =
+        Math.sqrt(
+            x * x + y * y
+        );
+
+
+    // Maximum joystick movement
+    const maxDistance =
+        (rect.width -
+            joystickButton.offsetWidth) / 2;
+
+
+    // Prevent button from leaving circle
+    const limitedDistance =
+        Math.min(
+            distance,
+            maxDistance
+        );
+
+
+    // Calculate angle
+    const angle =
+        Math.atan2(y, x);
+
+
+    // New joystick position
+    const newX =
+        Math.cos(angle) *
+        limitedDistance;
+
+    const newY =
+        Math.sin(angle) *
+        limitedDistance;
+
+
+    // Move joystick button
+    joystickButton.style.transform =
+        `translate(${newX}px, ${newY}px)`;
+
+
+    // =================================
+    // DETERMINE DIRECTION
+    // =================================
+
+    const threshold = 30;
+
+
+    // Horizontal movement
+    if (
+        Math.abs(x) >
+        Math.abs(y)
+    ) {
+
+        // RIGHT
+        if (x > threshold) {
+
+            turnRight();
+
+        }
+
+        // LEFT
+        else if (x < -threshold) {
+
+            turnLeft();
+
+        }
+
+    }
+
+
+    // Vertical movement
+    else {
+
+        // BACKWARD
+        if (y > threshold) {
+
+            moveBackward();
+
+        }
+
+        // FORWARD
+        else if (y < -threshold) {
+
+            moveForward();
+
+        }
+
+    }
+
+}
+
+
+// =====================================
+// RESET JOYSTICK
+// =====================================
+
+function resetJoystick() {
+
+    joystickButton.style.transform =
+        "translate(0px, 0px)";
+
+}
+
+
+// =====================================
+// KEYBOARD CONTROL
 // =====================================
 
 document.addEventListener(
@@ -170,31 +363,49 @@ document.addEventListener(
 
         if (event.repeat) return;
 
-        switch (event.key.toLowerCase()) {
+
+        switch (
+            event.key.toLowerCase()
+        ) {
 
             case "w":
             case "arrowup":
+
                 moveForward();
+
                 break;
+
 
             case "s":
             case "arrowdown":
+
                 moveBackward();
+
                 break;
+
 
             case "a":
             case "arrowleft":
+
                 turnLeft();
+
                 break;
+
 
             case "d":
             case "arrowright":
+
                 turnRight();
+
                 break;
 
+
             case " ":
+
                 stopRover();
+
                 break;
+
         }
 
     }
@@ -202,7 +413,7 @@ document.addEventListener(
 
 
 // =====================================
-// Stop when keyboard released
+// KEYBOARD RELEASE
 // =====================================
 
 document.addEventListener(
@@ -210,10 +421,15 @@ document.addEventListener(
     function (event) {
 
         if (
-            event.key === "w" ||
-            event.key === "s" ||
+
+            event.key.toLowerCase() === "w" ||
+
+            event.key.toLowerCase() === "s" ||
+
             event.key === "ArrowUp" ||
+
             event.key === "ArrowDown"
+
         ) {
 
             stopRover();
@@ -225,13 +441,15 @@ document.addEventListener(
 
 
 // =====================================
-// DRILL
+// DRILL CONTROL
 // =====================================
 
 drillButton.addEventListener(
     "click",
     function () {
 
+
+        // START DRILL
         if (!drillRunning) {
 
             drillRunning = true;
@@ -242,12 +460,18 @@ drillButton.addEventListener(
             drillButton.textContent =
                 "⚙️ STOP DRILL";
 
-            sendCommand("DRILL_START");
+            sendCommand(
+                "DRILL_START"
+            );
 
-            console.log("DRILL STARTED");
+            console.log(
+                "DRILL STARTED"
+            );
 
         }
 
+
+        // STOP DRILL
         else {
 
             drillRunning = false;
@@ -258,9 +482,13 @@ drillButton.addEventListener(
             drillButton.textContent =
                 "⚙️ RUN DRILL";
 
-            sendCommand("DRILL_STOP");
+            sendCommand(
+                "DRILL_STOP"
+            );
 
-            console.log("DRILL STOPPED");
+            console.log(
+                "DRILL STOPPED"
+            );
 
         }
 
@@ -276,19 +504,31 @@ stopButton.addEventListener(
     "click",
     function () {
 
+        // Stop rover
         stopRover();
 
+
+        // Stop drill
         drillRunning = false;
+
 
         drillStatus.textContent =
             "IDLE";
 
+
         drillButton.textContent =
             "⚙️ RUN DRILL";
 
-        sendCommand("STOP_ALL");
 
-        console.log("!!! STOP ALL !!!");
+        // Emergency command
+        sendCommand(
+            "STOP_ALL"
+        );
+
+
+        console.log(
+            "!!! STOP ALL !!!"
+        );
 
     }
 );
