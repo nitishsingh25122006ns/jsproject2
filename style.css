@@ -1,4 +1,4 @@
-* {
+ * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -103,7 +103,47 @@ main {
 
 /* Joystick Area */
 
- .joystick {
+.joystick-section {
+
+    position: relative;
+
+    width: 500px;
+
+    height: 420px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+/* Circle */
+
+.joystick {
+
+    width: 245px;
+
+    height: 245px;
+
+    border: 5px solid #00c9ff;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow: 0 0 10px rgba(0, 201, 255, 0.15);
+}
+
+
+/* Center Button */
+
+.joystick {
     width: 245px;
     height: 245px;
 
@@ -137,7 +177,6 @@ main {
 
     transition: transform 0.05s linear;
 }
- 
 
 
 /* Direction Labels */
